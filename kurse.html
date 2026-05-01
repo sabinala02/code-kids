@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Kurse – Code-Kids</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<header class="header">
+  <a class="logo" href="index.html">Code-Kids</a>
+  <nav>
+    <a href="kurse.html">Kurse</a>
+    <a href="#">Feriencamps</a>
+    <a href="#">Über uns</a>
+    <a href="#">Für Eltern</a>
+    <a class="cta-nav" href="kurse.html">Kurs finden</a>
+  </nav>
+</header>
+
+<section id="main" class="page-header container">
+  <h1>Passenden Kurs finden</h1>
+  <p>Wähle Alter, Format und Termin – wir zeigen dir passende Kurse.</p>
+</section>
+
+<section class="card-grid container">
+
+  <div class="card">
+    <h3>Einsteiger (7–9)</h3>
+    <p>Erste Programme erstellen und spielerisch KI nutzen.</p>
+    <p><strong>Online | 4 Wochen</strong></p>
+    <p class="price">CHF 120</p>
+    <details class="course-details">
+      <summary>Mehr Informationen</summary>
+      <ul>
+        <li>Grundlagen: Sequenzen, Bedingungen und Schleifen spielerisch kennenlernen</li>
+        <li>Kleine Spiele programmieren (Interaktion & Animation)</li>
+        <li>Einfache KI‑Experimente: wie ein Chatbot oder Bilderkennung funktioniert</li>
+        <li>Mini‑Projekt und Vorstellung der Ergebnisse</li>
+      </ul>
+    </details>
+    <button class="btn-primary" aria-label="Einsteiger (7–9) auswählen" onclick="selectCourse('Einsteiger 7–9')">Auswählen</button>
+  </div>
+
+  <div class="card">
+    <h3>Fortgeschritten (10–12)</h3>
+    <p>Eigene Projekte bauen und KI gezielt einsetzen.</p>
+    <p><strong>Online | 6 Wochen</strong></p>
+    <p class="price">CHF 180</p>
+    <details class="course-details">
+      <summary>Mehr Informationen</summary>
+      <ul>
+        <li>Projektplanung: Idee, Aufteilung und Umsetzung</li>
+        <li>Modulares Programmieren und Wiederverwendbarkeit</li>
+        <li>Einbindung einfacher KI‑Modelle (z. B. Textanalyse, Bilderkennung)</li>
+        <li>Web‑Basics: HTML/CSS/JS für kleine Webprojekte</li>
+      </ul>
+    </details>
+    <button class="btn-primary" aria-label="Fortgeschritten (10–12) auswählen" onclick="selectCourse('Fortgeschritten 10–12')">Auswählen</button>
+  </div>
+
+  <div class="card">
+    <h3>Feriencamp (10–14)</h3>
+    <p>In 5 Tagen ein eigenes Projekt entwickeln.</p>
+    <p><strong>Vor Ort | 1 Woche</strong></p>
+    <p class="price">CHF 350</p>
+    <details class="course-details">
+      <summary>Mehr Informationen</summary>
+      <ul>
+        <li>Intensive Workshops: schnelle Lernschritte und Praxis</li>
+        <li>Teamarbeit: Rollenverteilung und Kooperation</li>
+        <li>Rapid Prototyping: Ideen schnell umsetzen und testen</li>
+        <li>Abschlusspräsentation mit Feedback</li>
+      </ul>
+    </details>
+    <button class="btn-primary" aria-label="Feriencamp (10–14) auswählen" onclick="selectCourse('Feriencamp')">Auswählen</button>
+  </div>
+
+</section>
+
+<script>
+function selectCourse(courseName) {
+  localStorage.setItem("selectedCourse", courseName);
+  window.location.href = "booking.html";
+}
+</script>
+
+</body>
+</html>

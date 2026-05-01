@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Buchung – Code-Kids</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header class="header">
+  <a class="logo" href="index.html">Code-Kids</a>
+  <nav>
+    <a href="kurse.html">Kurse</a>
+    <a href="#">Feriencamps</a>
+    <a href="#">Über uns</a>
+    <a href="#">Für Eltern</a>
+    <a class="cta-nav" href="kurse.html">Kurs finden</a>
+  </nav>
+</header>
+
+
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<section id="main" class="booking container">
+
+  <h1>Kurs buchen</h1>
+
+  <p><strong>Ausgewählter Kurs:</strong> <span id="courseName"></span></p>
+
+  <form id="bookingForm">
+
+    <label for="childName">Vorname Kind</label>
+    <input id="childName" name="childName" type="text" required>
+
+    <label for="childAge">Alter</label>
+    <input id="childAge" name="childAge" type="number" required>
+
+    <label for="parentEmail">E-Mail Eltern</label>
+    <input id="parentEmail" name="parentEmail" type="email" required>
+
+    <label for="termSelect">Termin wählen</label>
+    <select id="termSelect" name="termSelect" required>
+      <option>Montag 16:00</option>
+      <option>Mittwoch 17:00</option>
+      <option>Samstag 10:00</option>
+    </select>
+
+    <button class="btn-primary" type="submit" aria-label="Jetzt verbindlich anmelden">Jetzt verbindlich anmelden</button>
+
+  </form>
+
+  <p id="successMessage" aria-live="polite" role="status" style="display:none;">
+    Danke! Wir haben deine Anmeldung erhalten und melden uns per E-Mail.
+  </p>
+
+</section>
+
+<script>
+document.getElementById("courseName").innerText =
+  localStorage.getItem("selectedCourse");
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("bookingForm").style.display = "none";
+  document.getElementById("successMessage").style.display = "block";
+});
+</script>
+
+</body>
+</html>
